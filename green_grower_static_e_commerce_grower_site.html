@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenGrower — Craft Cannabis & Flower</title>
+  <meta name="description" content="GreenGrower — small-batch cannabis grower. Shop flower, learn strains, and order online." />
+  <style>
+    :root{--bg:#0f1720;--card:#0b1220;--muted:#9aa5a1;--accent:#28a745;--accent-2:#6bd18e;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,#071017 0%, #0e1a12 100%); color:#e6f4ea; -webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(40,167,69,0.18)}
+    .logo svg{width:26px;height:26px}
+    h1{font-size:18px;margin:0}
+    .tag{font-size:12px;color:var(--muted)}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    .hero-card h2{margin:0 0 8px;font-size:28px}
+    .hero-card p{color:var(--muted);line-height:1.5}
+    .cta-row{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);border:none;padding:12px 16px;border-radius:10px;color:#05200b;font-weight:600;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .card-small{background:var(--card);padding:18px;border-radius:14px}
+
+    /* products */
+    .products{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .product{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:8px}
+    .product img{width:100%;height:140px;object-fit:cover;border-radius:10px;background:linear-gradient(180deg,#092214,#052012)}
+    .tagline{font-size:12px;color:var(--muted)}
+    .price{font-weight:700}
+    .product-controls{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+
+    /* cart */
+    .cart-toggle{position:relative}
+    .cart-count{position:absolute;top:-8px;right:-10px;background:var(--accent);color:#042006;padding:6px 8px;border-radius:20px;font-size:12px;font-weight:700}
+    .cart-panel{position:fixed;right:18px;top:82px;width:360px;max-width:94%;background:linear-gradient(180deg,#06120b 0%, #081816 100%);border-radius:12px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,0.6);z-index:60;display:block}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:8px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .cart-item:last-child{border-bottom:none}
+    .qty{display:flex;gap:6px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* strain guide */
+    .guides{display:flex;gap:12px;margin-top:20px}
+    .guide{flex:1;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));}
+    .guide h3{margin:0 0 8px}
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px}
+
+    footer{margin-top:40px;color:var(--muted);font-size:13px;padding:18px 0;border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* modal & responsive */
+    .overlay{position:fixed;inset:0;background:rgba(2,6,4,0.6);display:flex;align-items:center;justify-content:center;z-index:80}
+    .modal{background:#071414;padding:18px;border-radius:12px;max-width:760px;width:94%}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero-card{order:2}.card-small{order:1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- friendly leaf icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c3.52 0 6.36 2.84 6.36 6.36 0 4.55-3.62 8.28-6.36 11.28-2.74-3-6.36-6.73-6.36-11.28C5.64 4.84 8.48 2 12 2z" fill="#04260e" opacity="0.9"/></svg>
+        </div>
+        <div>
+          <h1>GreenGrower</h1>
+          <div class="tag">Small-batch craft cannabis — straight from the grow</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Shop</a>
+        <a href="#guides">Strain Guides</a>
+        <a href="#about">About</a>
+        <button id="openCart" class="btn cart-toggle" aria-label="Open cart">Cart <span id="cartCount" class="cart-count">0</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Craft cannabis. Clean grows. Honest lab results.</h2>
+          <p>We cultivate small harvests of responsibly-grown cannabis flower and curated genetics. Browse strains, read our guides, and order online for pickup or local delivery.</p>
+          <div class="cta-row">
+            <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Flower</button>
+            <button class="btn-ghost" onclick="document.getElementById('guides').scrollIntoView({behavior:'smooth'})">Learn Strains</button>
+          </div>
+          <div class="guides" style="margin-top:18px">
+            <div class="guide">
+              <h3>Sativa</h3>
+              <div class="pill">Uplifting · Energetic</div>
+              <p class="small" style="margin-top:8px">Sativas tend to be more energizing, with higher terpene limonene and pinene presence. Ideal for daytime use and focus.</p>
+            </div>
+            <div class="guide">
+              <h3>Indica</h3>
+              <div class="pill">Relaxing · Full-body</div>
+              <p class="small" style="margin-top:8px">Indicas are commonly associated with calming and body-relaxing effects. Often chosen for evening use or rest.</p>
+            </div>
+            <div class="guide">
+              <h3>Hybrid</h3>
+              <div class="pill">Balanced</div>
+              <p class="small" style="margin-top:8px">Hybrids combine traits of sativa and indica. Effects vary by lineage — check individual profiles for specifics.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card-small">
+          <h3 style="margin:0 0 8px">This week's spotlight</h3>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:78px;height:78px;border-radius:8px;background:linear-gradient(180deg,#052a10,#06321a);display:flex;align-items:center;justify-content:center">🌿</div>
+            <div>
+              <div style="font-weight:700">Emerald Diesel — Hybrid</div>
+              <div class="small">Citrus fuel aroma. 19% THC. Daytime-friendly hybrid.</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="products" class="products">
+        <h2 style="margin-bottom:12px">Shop — Flower & Pre-rolls</h2>
+        <div class="grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="guides" style="margin-top:28px">
+        <h2>Strain Guides</h2>
+        <p class="small">Quick, practical guides to the three major strain categories. Click any product to see its full profile including genetics, expected effects, and recommended use.</p>
+      </section>
+
+      <section id="about" style="margin-top:26px">
+        <h2>About GreenGrower</h2>
+        <p class="small">We are a licensed craft cultivator focusing on sustainable practices, solventless trimming, and transparent testing. Our batches are small and each harvest lists lab-tested potency and terpene profiles.</p>
+      </section>
+
+      <section id="checkout-area" style="margin-top:18px">
+        <div class="card-small">
+          <h3 style="margin-top:0">Local pickup & delivery</h3>
+          <p class="small">We offer local delivery within our service zone and contactless pickup at the farmstand. During checkout, choose your preferred fulfillment method. Orders are processed within 24–48 hours.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+        <div>© <strong>GreenGrower</strong> — Craft cannabis. Not for resale to minors.</div>
+        <div class="small">Licensed seller. Always consume responsibly.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- cart panel now always visible -->
+  <div id="cartPanel" class="cart-panel">
+    <h3>Your Cart</h3>
+    <div id="cartItems" style="max-height:340px;overflow:auto;margin-top:8px"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="small">Subtotal</div>
+      <div id="cartSubtotal" style="font-weight:800">$0.00</div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
+  <!-- modal container -->
+  <div id="modalRoot"></div>
+
+  <script>
+    // Sample product catalog
+    const PRODUCTS = [
+      {id:'p1',title:'Emerald Diesel',strainType:'Hybrid',price:35,unit:'1g',thc:'19%',desc:'Citrus-fuel aroma. Balanced uplift and body ease.'},
+      {id:'p2',title:'Sunrise Haze',strainType:'Sativa',price:30,unit:'1g',thc:'17%',desc:'Uplifting, bright citrus and floral notes.'},
+      {id:'p3',title:'Velvet Kush',strainType:'Indica',price:40,unit:'1g',thc:'21%',desc:'Deep relaxing body effect with sweet earthy terpenes.'},
+      {id:'p4',title:'Harvest Blend (Pre-rolls)',strainType:'Hybrid',price:28,unit:'3x 0.5g',thc:'varies',desc:'Three craft pre-rolls from our latest small batch.'},
+      {id:'p5',title:'Lemon Lift',strainType:'Sativa',price:32,unit:'1g',thc:'18%',desc:'Sharp lemon terpene profile; energizing and clear.'},
+      {id:'p6',title:'Nightcap Indica',strainType:'Indica',price:38,unit:'1g',thc:'22%',desc:'Heavy, sedating indica for restful evenings.'}
+    ];
+
+    // render products
+    const grid = document.getElementById('productGrid');
+    function renderProducts(){
+      grid.innerHTML = '';
+      PRODUCTS.forEach(p=>{
+        const el = document.createElement('article');
+        el.className='product';
+        el.innerHTML = `
+          <div style="position:relative">
+            <img alt="${p.title}" loading="lazy" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23051a0f'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2388ffb3' font-size='24'>${encodeURIComponent(p.title)}</text></svg>">
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">${p.title}</div>
+              <div class="tagline">${p.strainType}</div>
+            </div>
+            <div class="small" style="margin-top:6px">${p.desc}</div>
+            <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="price">$${(p.price).toFixed(2)}</div>
+                <div class="small">${p.unit} • ${p.thc} THC</div>
+              </div>
+              <div class="product-controls">
+                <button class="btn" onclick="addToCart('${p.id}')">Add</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    // basic cart (client-side only) stored in localStorage
+    let CART = JSON.parse(localStorage.getItem('gg_cart')||'{}');
+    function saveCart(){ localStorage.setItem('gg_cart', JSON.stringify(CART)); updateCartUI(); }
+
+    function addToCart(id, qty=1){
+      if(!CART[id]) CART[id]=0;
+      CART[id]+=qty;
+      saveCart();
+    }
+
+    function removeFromCart(id){ delete CART[id]; saveCart(); }
+
+    function changeQty(id, delta){
+      CART[id] = (CART[id]||0)+delta;
+      if(CART[id]<=0) delete CART[id];
+      saveCart();
+    }
+
+    function updateCartUI(){
+      const count = Object.values(CART).reduce((s,n)=>s+n,0);
+      document.getElementById('cartCount').innerText = count;
+      const itemsEl = document.getElementById('cartItems');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      itemsEl.innerHTML = '';
+      let subtotal = 0;
+      for(const id in CART){
+        const prod = PRODUCTS.find(p=>p.id===id);
+        if(!prod) continue;
+        const qty = CART[id];
+        subtotal += prod.price * qty
